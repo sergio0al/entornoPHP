@@ -18,31 +18,62 @@ if(!isset($_SESSION["usuari_id"]) || !isset($_SESSION["usuari_nom"])){
 
 $error = "";
 
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-    if($_POST["imagen"] === "" || $_POST["titulo"] === "" || $_POST["precio"] === "" || $_POST["categoria"] === ""){
-        $error = "Completa todos los campos del formulario";
-    }else{
-        $imagen = $_POST["imagen"];
-        $titulo = $_POST["titulo"];
-        $precio = $_POST["precio"];
-        $categoria = $_POST["categoria"];
-        $descripcion = $_POST["descripcion"] ?? "";
+if($_SERVER["REQUEST_METHOD"] == "GET" and isset($_GET["editar"])){
+    $sql = "SELECT * FROM anuncis WHERE id = :id";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(["id" => $_GET["id"]]);
+    $producte = $stmt->fetch();
+    $_SESSION["editar"] = true;
+    $_SESSION["editar_id"] = $_GET["id"];
+}
 
-        $sql = "INSERT INTO anuncis (titol, descripcio, preu, imatge, categoria_id, usuari_id, puntuacio) VALUES (:titulo, :descripcion, :precio, :imagen, :categoria, :usuari, 0)";
+
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){ 
+    if(isset($_SESSION["editar"])){
+        $sql = "UPDATE anuncis SET titol = :titulo, descripcio = :descripcion, preu = :precio, imatge = :imagen, categoria_id = :categoria WHERE id = :id AND usuari_id = :usuari";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
-        "titulo" => $titulo,
-        "descripcion" => $descripcion,
-        "precio" => $precio,
-        "imagen" => $imagen,
-        "categoria" => $categoria,
-        "usuari" => $_SESSION["usuari_id"],
+            "titulo" => $_POST["titulo"],
+            "descripcion" => $_POST["descripcion"] ?? "",
+            "precio" => $_POST["precio"],
+            "imagen" => $_POST["imagen"],
+            "categoria" => $_POST["categoria"],
+            "id" => $_SESSION["editar_id"],
+            "usuari" => $_SESSION["usuari_id"],
         ]);
 
-
+        unset($_SESSION["editar"], $_SESSION["editar_id"]);
+        
         header("Location: index.php");
         exit;
+    }else{
 
+      if($_POST["imagen"] === "" || $_POST["titulo"] === "" || $_POST["precio"] === "" || $_POST["categoria"] === ""){
+          $error = "Completa todos los campos del formulario";
+      }else{
+          $imagen = $_POST["imagen"];
+          $titulo = $_POST["titulo"];
+          $precio = $_POST["precio"];
+          $categoria = $_POST["categoria"];
+          $descripcion = $_POST["descripcion"] ?? "";
+
+          $sql = "INSERT INTO anuncis (titol, descripcio, preu, imatge, categoria_id, usuari_id, puntuacio) VALUES (:titulo, :descripcion, :precio, :imagen, :categoria, :usuari, 0)";
+          $stmt = $pdo->prepare($sql);
+          $stmt->execute([
+          "titulo" => $titulo,
+          "descripcion" => $descripcion,
+          "precio" => $precio,
+          "imagen" => $imagen,
+          "categoria" => $categoria,
+          "usuari" => $_SESSION["usuari_id"],
+          ]);
+
+
+          header("Location: index.php");
+          exit;
+
+      }
     }
 }
 
@@ -92,13 +123,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         <label>
           <span>Enlace de la imagen</span>
-          <input type="url" name="imagen" id="imagen" placeholder="https://ejemplo.com/foto.jpg" required>
+          <input type="url" name="imagen" id="imagen" placeholder="https://ejemplo.com/foto.jpg" required value="<?= $producte ? $producte["imatge"] : "" ?>">
         </label>
 
         <!-- Título -->
         <label>
           <span>Título</span>
-          <input type="text" name="titulo" placeholder="Ej: Nike Mercurial Vapor 15" required>
+          <input type="text" name="titulo" placeholder="Ej: Nike Mercurial Vapor 15" required value="<?= $producte ? $producte["titol"] : "" ?>">
         </label>
 
         <!-- Categoría y precio -->
@@ -115,21 +146,22 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
               $categorias = $stmt->fetchAll();
               
               foreach($categorias as $c):?>
-                <option value="<?=$c["id"]?>"><?=$c["nom"]?></option>
+                <option value="<?=$c["id"]?>" <?= $producte["categoria_id"] == $c["id"] ? "selected" : "" ?>><?=$c["nom"]?></option>
               <?php endforeach ?>
             </select>
           </label>
 
+      
           <label>
             <span>Precio (€)</span>
-            <input type="number" name="precio" placeholder="0.00" min="0" step="0.01" required>
+            <input type="number" name="precio" placeholder="0.00" min="0" step="0.01" required value="<?= $producte ? $producte["preu"] : "" ?>">
           </label>
         </div>
 
         <!-- Descripción -->
         <label>
           <span>Descripción</span>
-          <textarea name="descripcion" rows="5" placeholder="Estado, características, detalles de envío..." required></textarea>
+          <textarea name="descripcion" rows="5" placeholder="Estado, características, detalles de envío..." required><?= $producte ? $producte["descripcio"] : "" ?></textarea>
         </label>
 
         <button type="submit" class="btn-primary">Publicar artículo</button>
@@ -178,6 +210,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
       }
       img.src = url;
     });
+
+
+    if (inputImg.value) {
+      inputImg.dispatchEvent(new Event('input'));
+    }
   </script>
 
 </body>

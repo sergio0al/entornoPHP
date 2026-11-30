@@ -116,6 +116,7 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
         <p><?= $user["nom"]?></p>
         <p><?= $categoria["nom"]?></p>
         <span class="price"><?=$anunci["preu"]?></span>
+        <a href="publicar.php?editar=1&id=<?= $anunci["id"] ?>">Editar</a>
       </a>
     <?php endforeach ?>
     </div>
