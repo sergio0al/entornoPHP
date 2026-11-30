@@ -10,6 +10,12 @@ try{
 }
 
 
+if(!isset($_SESSION["usuari_id"]) || !isset($_SESSION["usuari_nom"])){
+  header("Location: login.php");
+  exit;
+}
+
+
 $error = "";
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
@@ -22,8 +28,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $categoria = $_POST["categoria"];
         $descripcion = $_POST["descripcion"] ?? "";
 
-        $sql = "INSERT INTO anuncis (titol, descripcio, preu, imatge, categoria_id, puntuacio, descripcio_puntuacio) VALUES ('$titulo', '$descripcion', '$precio', '$imagen', '$categoria', 0, '$descripcion')";
-        $stmt = $pdo->query($sql);
+        $sql = "INSERT INTO anuncis (titol, descripcio, preu, imatge, categoria_id, usuari_id, puntuacio) VALUES (:titulo, :descripcion, :precio, :imagen, :categoria, :usuari, 0)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+        "titulo" => $titulo,
+        "descripcion" => $descripcion,
+        "precio" => $precio,
+        "imagen" => $imagen,
+        "categoria" => $categoria,
+        "usuari" => $_SESSION["usuari_id"],
+        ]);
+
 
         header("Location: index.php");
         exit;
@@ -91,12 +106,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
           <label>
             <span>Categoría</span>
             <select name="categoria" required>
-              <option value="" disabled selected>Selecciona una categoría</option>
-              <option value="botas-futbol">Botas de fútbol</option>
-              <option value="zapatillas-running">Zapatillas running</option>
-              <option value="sneakers">Sneakers</option>
-              <option value="ropa-deportiva">Ropa deportiva</option>
-              <option value="accesorios">Accesorios</option>
+              <option value=""></option>
+              <?php 
+
+              $sql = "SELECT * FROM categories";
+              $stmt = $pdo->prepare($sql);
+              $stmt->execute();
+              $categorias = $stmt->fetchAll();
+              
+              foreach($categorias as $c):?>
+                <option value="<?=$c["id"]?>"><?=$c["nom"]?></option>
+              <?php endforeach ?>
             </select>
           </label>
 

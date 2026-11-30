@@ -9,7 +9,7 @@ try {
 }
 
 
-
+$error = "";
 $id = isset($_GET['id']) ? $_GET['id'] : -1;
 
 
@@ -18,9 +18,8 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(["id" => $id]);
 $anunci = $stmt->fetch();
 
-if (!$anunci) {
-    header("Location: index.php");
-    exit;
+if(!$anunci) {
+    $error = "El producto ya no existe.";
 }
 
 
@@ -60,6 +59,9 @@ if (!$anunci) {
 
     <!-- ===== DETALLE DEL PRODUCTO ===== -->
     <div class="product-detail">
+      <?php if ($error !== ""): ?>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
+      <?php else: ?>
       
       <!-- Columna izquierda: Imagen -->
       <div class="product-gallery">
@@ -88,6 +90,7 @@ if (!$anunci) {
       </div>
 
     </div>
+    <?php endif ?>
   </main>
 
   <!-- ===== PIE DE PÁGINA (solo ordenador) ===== -->

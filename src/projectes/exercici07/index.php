@@ -9,14 +9,16 @@ try{
 }
 
 
-
+$error = "";
 
 $sql = "SELECT * FROM anuncis";
 $stmt = $pdo->query($sql);
 $productes = $stmt->fetchAll();
 
 
-
+if(count($productes) === 0) {
+  $error = "No se han encontrado productos";
+}
 
 $sql_categories= "SELECT * FROM categories";
 $stmt = $pdo->query($sql_categories);
@@ -30,6 +32,10 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
   $stmt = $pdo->prepare($sql_filtre);
   $stmt->execute(["filtreId" => $filtreId,]);
   $productes = $stmt->fetchAll();
+
+  if(count($productes) === 0) {
+  $error = "No se han encontrado productos";
+}
 
 };
 
@@ -73,7 +79,7 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
     <form method="get" class="filter">
     <select name="filtre" onchange="this.form.submit()">
       <option value="">Todas las marcas</option>
-      <?php foreach($categories as $categorie): ?>
+      <?php foreach($categories as $categorie):?>
         <option value="<?=$categorie["id"]?>" <?php if(isset($_GET["filtre"]) && $_GET["filtre"] == $categorie["id"]):?> selected <?php endif ?>>
           <?= $categorie["nom"] ?>
         </option>
@@ -81,6 +87,10 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
     </select>
     </form>
    
+    <?php if ($error !== ""): ?>
+      <p class="error"><?= htmlspecialchars($error) ?></p>
+    <?php endif ?>
+
     <!-- ===== PRODUCTOS ===== -->
     <div class="grid">
       <?php foreach($productes as $anunci):?>
