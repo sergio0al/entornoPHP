@@ -29,31 +29,14 @@ $productes = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>Document</title>
 </head>
 <body>
-    <header class="site-header">
-        <div class="inner">
-            <a class="logo" href="index.php">FOOT<span>MARTS</span></a>
+    
+    <?php include("header-footer/Header.php"); ?>
 
-            <input class="search" placeholder="Buscar una marca">
 
-            <?php if(!isset($_SESSION["usuari_nom"])):?>
-            <div class="auth-buttons">
-                <a href="login.php" class="btn-login">Entrar</a>
-                <a href="register.php" class="btn-register">Registrarse</a>
-            </div>
-            <?php else: ?>
-            <div class="auth-buttons" style="gap: 20px;">
-                <p>Hola <span style="font-weight: bold; color:#ef4444;"><?= $_SESSION["usuari_nom"] ?></span>!</p>
-                <a href="logout.php" class="btn-login">Cerrar Session</a>
-                <a href="publicar.php" class="btn-login">+</a>
-                <a href="meus.php">Els meus anuncis</a>
-            </div>
-            <?php endif ?>
-        </div>
-    </header>
     <main class="wrap">
 
         <?php if (isset($_GET["seguro"]) && isset($_GET["id"])): ?>

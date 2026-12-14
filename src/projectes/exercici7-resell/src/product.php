@@ -33,23 +33,12 @@ if(!$anunci) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $anunci["titol"] ?> · Footmarts</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="product-page">
 
   <!-- ===== CABECERA ===== -->
-  <header class="site-header">
-        <div class="inner">
-            <a class="logo" href="index.php">FOOT<span>MARTS</span></a>
-
-            <input class="search" placeholder="Buscar una marca">
-
-            <div class="auth-buttons">
-            <a href="login.php" class="btn-login">Entrar</a>
-            <a href="register.php" class="btn-register">Registrarse</a>
-            </div>
-        </div>
-    </header>
+  <?php include("header-footer/Header.php"); ?>
 
 
   <main class="wrap">

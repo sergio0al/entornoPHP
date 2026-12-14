@@ -10,14 +10,27 @@ try{
 
 
 
-$sql = "SELECT * FROM personatges";
-$stmt = $pdo->query($sql);
+if(!isset($_SESSION["usuari_nom"])){
+    header("Location: login.php");
+    exit;
+}
+
+
+echo $_SESSION["usuari_id"];
+
+$sql = "SELECT * FROM personatges WHERE usuari_id = :id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['id' => $_SESSION["usuari_id"]]);
+
 $personatges = $stmt->fetchAll();
 
+var_dump($personatges);
 
+?>
 
+<?php if(isset($_SESSION["usuari_nom"])):?><h1><?=$_SESSION["usuari_nom"]?></h1><?php endif ?>
 
-foreach($personatges as $personatge):?>
+<?php foreach($personatges as $personatge): ?>
 
 <div style="border: 1px solid black; border-radius: 8px; box-sizing: border-box; padding: 30px; with: min-content;">
     <img src="<?=$personatge["imatge"]?>">

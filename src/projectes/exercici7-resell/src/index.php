@@ -49,32 +49,15 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio · Footmarts</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
 
   <!-- ===== CABECERA ===== -->
-    <header class="site-header">
-        <div class="inner">
-            <a class="logo" href="index.php">FOOT<span>MARTS</span></a>
 
-            <input class="search" placeholder="Buscar una marca">
+    <?php include("header-footer/Header.php"); ?>
 
-            <?php if(!isset($_SESSION["usuari_nom"])):?>
-            <div class="auth-buttons">
-                <a href="login.php" class="btn-login">Entrar</a>
-                <a href="register.php" class="btn-register">Registrarse</a>
-            </div>
-            <?php else: ?>
-            <div class="auth-buttons" style="gap: 20px;">
-                <p>Hola <span style="font-weight: bold; color:#ef4444;"><?= $_SESSION["usuari_nom"] ?></span>!</p>
-                <a href="logout.php" class="btn-login">Cerrar Session</a>
-                <a href="publicar.php" class="btn-login">+</a>
-                <a href="meus.php">Els meus anuncis</a>
-            </div>
-            <?php endif ?>
-        </div>
-    </header>
+
 
     <main class="wrap">
 
@@ -90,13 +73,13 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
     </form>
    
     <?php if ($error !== ""): ?>
-      <p class="error"><?= htmlspecialchars($error) ?></p>
+      <p class="error"><?= $error ?></p>
     <?php endif ?>
 
     <?php if (isset($_GET["seguro"]) && isset($_GET["id"])): ?>
       <div class="seguro">
         <p>¿Estás seguro de que quieres eliminar este anuncio?</p>
-        <a href="delete.php?eliminar=1&id=<?= (int)$_GET["id"] ?>">Sí, eliminar</a>
+        <a href="delete.php?eliminar=1&id=<?= $_GET["id"] ?>">Sí, eliminar</a>
         <a href="index.php">Cancelar</a>
       </div>
     <?php endif ?>

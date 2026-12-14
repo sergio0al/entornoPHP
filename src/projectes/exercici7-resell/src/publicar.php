@@ -95,23 +95,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publicar artículo · Footmarts</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ===== CABECERA ===== -->
-  <header class="site-header">
-    <div class="inner">
-      <a class="logo" href="index.php">FOOT<span>MARTS</span></a>
-
-      <input class="search" placeholder="Buscar una marca">
-
-      <div class="auth-buttons">
-        <a href="login.php" class="btn-login">Entrar</a>
-        <a href="register.php" class="btn-register">Registrarse</a>
-      </div>
-    </div>
-  </header>
+  <?php include("header-footer/Header.php"); ?>
 
   <main class="wrap">
     <div class="publish-card">
