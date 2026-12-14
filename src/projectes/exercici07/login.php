@@ -27,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($usuari && password_verify($password, $usuari["contrasenya"])) {
             $_SESSION["usuari_id"] = $usuari["id"];
             $_SESSION["usuari_nom"] = $usuari["nom"];
+            $_SESSION["usuari_rol"] = $usuari["rol"];
             header("Location: index.php");
             exit;
         } else {

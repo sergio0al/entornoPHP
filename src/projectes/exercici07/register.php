@@ -36,9 +36,8 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
       $sql_insert = "INSERT INTO usuaris (nom, correu, contrasenya, rol) VALUE ('$nom', '$correu', '$hash', 'user')";
       $stmt = $pdo->query($sql_insert);
 
-      $_SESSION["usuari_nom"] = $nom;
 
-      header("Location: index.php");
+      header("Location: login.php");
       exit;
 
     };

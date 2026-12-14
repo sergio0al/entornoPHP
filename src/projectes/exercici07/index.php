@@ -27,17 +27,18 @@ $categories = $stmt->fetchAll();
 
 
 if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filtre"] !== ""){
-  $filtreId = $_GET["filtre"];
-  $sql_filtre = "SELECT * FROM anuncis WHERE categoria_id = :filtreId";
-  $stmt = $pdo->prepare($sql_filtre);
-  $stmt->execute(["filtreId" => $filtreId,]);
-  $productes = $stmt->fetchAll();
+    $filtreId = $_GET["filtre"];
+    $sql_filtre = "SELECT * FROM anuncis WHERE categoria_id = :filtreId";
+    $stmt = $pdo->prepare($sql_filtre);
+    $stmt->execute(["filtreId" => $filtreId,]);
+    $productes = $stmt->fetchAll();
 
-  if(count($productes) === 0) {
-  $error = "No se han encontrado productos";
+    if(count($productes) === 0) {
+    $error = "No se han encontrado productos";
+    }
 }
 
-};
+
 
 
 ?>
@@ -69,6 +70,7 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
                 <p>Hola <span style="font-weight: bold; color:#ef4444;"><?= $_SESSION["usuari_nom"] ?></span>!</p>
                 <a href="logout.php" class="btn-login">Cerrar Session</a>
                 <a href="publicar.php" class="btn-login">+</a>
+                <a href="meus.php">Els meus anuncis</a>
             </div>
             <?php endif ?>
         </div>
@@ -91,6 +93,15 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
       <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php endif ?>
 
+    <?php if (isset($_GET["seguro"]) && isset($_GET["id"])): ?>
+      <div class="seguro">
+        <p>¿Estás seguro de que quieres eliminar este anuncio?</p>
+        <a href="delete.php?eliminar=1&id=<?= (int)$_GET["id"] ?>">Sí, eliminar</a>
+        <a href="index.php">Cancelar</a>
+      </div>
+    <?php endif ?>
+
+
     <!-- ===== PRODUCTOS ===== -->
     <div class="grid">
       <?php foreach($productes as $anunci):?>
@@ -109,15 +120,20 @@ if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["filtre"]) && $_GET["filt
       $categoria = $stmt->fetch();
       
       ?>
-      <a class="card" href="product.php?id=<?=$anunci["id"]?>">
-        <div class="thumb"><img src="<?= $anunci["imatge"] ?? 'images/default.png' ?>" alt="<?= $anunci["titol"] ?>"></div>
-        <div class="rate">☆ <?=$anunci["puntuacio"]?></div>
-        <p><?=$anunci["titol"]?></p>
-        <p><?= $user["nom"]?></p>
-        <p><?= $categoria["nom"]?></p>
-        <span class="price"><?=$anunci["preu"]?></span>
-        <a href="publicar.php?editar=1&id=<?= $anunci["id"] ?>">Editar</a>
-      </a>
+      <div class="card">
+        <a href="product.php?id=<?=$anunci["id"]?>">
+          <div class="thumb"><img src="<?= $anunci["imatge"] ?? 'images/default.png' ?>" alt="<?= $anunci["titol"] ?>"></div>
+          <div class="rate">☆ <?=$anunci["puntuacio"]?></div>
+          <p><?=$anunci["titol"]?></p>
+          <p><?= $user["nom"]?></p>
+          <p><?= $categoria["nom"]?></p>
+          <span class="price"><?=$anunci["preu"]?></span>
+        </a>
+        <?php if(isset($_SESSION["usuari_rol"]) && $_SESSION["usuari_rol"] == "admin"):?>
+          <a class="editarBtn" href="publicar.php?editar=1&id=<?= $anunci["id"] ?>">Editar</a>
+          <a class="deleteBtn" href="index.php?seguro=&id=<?=$anunci["id"]?>">Eliminar</a>
+        <?php endif ?>
+      </div>
     <?php endforeach ?>
     </div>
   </main>

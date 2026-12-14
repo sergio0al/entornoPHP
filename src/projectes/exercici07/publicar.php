@@ -17,14 +17,22 @@ if(!isset($_SESSION["usuari_id"]) || !isset($_SESSION["usuari_nom"])){
 
 
 $error = "";
+$producte = null;
+
 
 if($_SERVER["REQUEST_METHOD"] == "GET" and isset($_GET["editar"])){
     $sql = "SELECT * FROM anuncis WHERE id = :id";
     $stmt = $pdo->prepare($sql);
     $stmt->execute(["id" => $_GET["id"]]);
     $producte = $stmt->fetch();
-    $_SESSION["editar"] = true;
-    $_SESSION["editar_id"] = $_GET["id"];
+    
+    if($producte["usuari_id"] != $_SESSION["usuari_id"] && ($_SESSION["usuari_rol"] ?? "") !== "admin"){
+      header("Location: index.php");
+      exit;
+    }else{
+      $_SESSION["editar"] = true;
+      $_SESSION["editar_id"] = $_GET["id"];
+    }
 }
 
 
@@ -146,7 +154,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
               $categorias = $stmt->fetchAll();
               
               foreach($categorias as $c):?>
-                <option value="<?=$c["id"]?>" <?= $producte["categoria_id"] == $c["id"] ? "selected" : "" ?>><?=$c["nom"]?></option>
+                <option value="<?=$c["id"]?>" <?= $producte && $producte["categoria_id"] == $c["id"] ? "selected" : "" ?>><?=$c["nom"]?></option>
               <?php endforeach ?>
             </select>
           </label>

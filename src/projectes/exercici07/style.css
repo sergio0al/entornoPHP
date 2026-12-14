@@ -836,3 +836,502 @@ a {
   height: 100%;
   object-fit: cover;
 }
+
+/* 
+.editarBtn{
+  background-color: red;
+} */
+
+
+.seguro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+
+
+.seguro p {
+  margin: 0;
+  font-weight: 600;
+  color: #991b1b;
+  flex: 1 1 100%;
+}
+
+.seguro a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.seguro a:first-of-type {
+  background: #ef4444;
+  color: #fff;
+}
+
+.seguro a:first-of-type:hover {
+  background: #dc2626;
+}
+
+.seguro a:last-of-type {
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.seguro a:last-of-type:hover {
+  background: #f3f4f6;
+}
+
+
+
+/* ===== TARJETAS DE PRODUCTOS ===== */
+
+.card > a:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Título del producto */
+.card p:first-of-type {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Precio */
+.card .price {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.card .price::after {
+    content: " €";
+}
+
+/* ===== BOTÓN EDITAR ===== */
+
+.editarBtn {
+    display: block;
+    text-align: center;
+    background-color: var(--text);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.editarBtn:hover {
+    background-color: #374151;
+}
+
+/* ===== BOTÓN ELIMINAR ===== */
+
+.deleteBtn {
+    display: block;
+    text-align: center;
+    background-color: #fef2f2;
+    color: var(--accent);
+    border: 1px solid #fecaca;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.deleteBtn:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+/* ===== MIS ANUNCIOS ===== */
+
+.auth-buttons a[href="meus.php"] {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.auth-buttons a[href="meus.php"]:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ===== BOTÓN PUBLICAR (+) ===== */
+
+.auth-buttons a[href="publicar.php"] {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 4px 15px;
+}
+
+.auth-buttons a[href="publicar.php"]:hover {
+    background-color: #dc2626;
+}
+
+/* ===== MENSAJE DE ERROR ===== */
+
+.error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ===== CONFIRMACIÓN DE ELIMINACIÓN ===== */
+
+.seguro {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+}
+
+.seguro p {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.seguro a {
+    flex: 1;
+    text-align: center;
+}
+
+/* ===== RESPONSIVE PARA MÓVILES ===== */
+
+@media (max-width: 767px) {
+
+    .site-header .inner {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .auth-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px !important;
+    }
+
+    .auth-buttons p {
+        font-size: 0.85rem;
+    }
+
+    .auth-buttons a {
+        font-size: 0.8rem;
+    }
+
+    .wrap {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    .card p:first-of-type {
+        font-size: 0.95rem;
+    }
+
+    .card .price {
+        font-size: 1.1rem;
+    }
+
+    .editarBtn,
+    .deleteBtn {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+}
+
+
+/* ===== MIS ANUNCIOS ===== */
+
+.meus .wrap {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Cabecera de mis anuncios */
+
+.meus-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.meus-header h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+}
+
+.meus-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+}
+
+.meus-header .btn-register {
+    display: inline-block;
+}
+
+/* ===== TARJETAS ===== */
+
+.meus .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.meus .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.meus .card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.meus .card p:first-of-type {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.meus .price {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+/* ===== BOTÓN EDITAR ===== */
+
+.meus .editarBtn {
+    background-color: var(--text);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.meus .editarBtn:hover {
+    background-color: #374151;
+}
+
+/* ===== BOTÓN ELIMINAR ===== */
+
+.meus .deleteBtn {
+    background-color: #fef2f2;
+    color: var(--accent);
+    border: 1px solid #fecaca;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.meus .deleteBtn:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+/* ===== SIN ANUNCIOS ===== */
+
+.empty-anuncis {
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+.empty-anuncis h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-anuncis p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.empty-anuncis .btn-register {
+    display: inline-block;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 767px) {
+
+    .meus .wrap {
+        padding: 0 12px;
+        margin: 1.5rem auto;
+    }
+
+    .meus-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .meus .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .meus .card {
+        padding: 10px;
+    }
+
+    .meus .editarBtn,
+    .meus .deleteBtn {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+}
+
+
+/* ===== CONFIRMACIÓN DE ELIMINACIÓN ===== */
+
+.seguro {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+/* Mensaje de confirmación */
+
+.seguro p {
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+/* Botones */
+
+.seguro a {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+/* Sí, eliminar */
+
+.seguro a:first-of-type {
+    background-color: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+.seguro a:first-of-type:hover {
+    background-color: #dc2626;
+}
+
+/* Cancelar */
+
+.seguro a:last-of-type {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.seguro a:last-of-type:hover {
+    background-color: var(--bg);
+}
