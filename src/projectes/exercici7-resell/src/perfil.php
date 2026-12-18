@@ -55,7 +55,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         <section class="perfil-card">
 
             <div class="perfil-cabecera">
-                <img class="perfil-avatar" src="<?= $perfil["avatar"] ?>" alt="Avatar">
+                <img class="perfil-avatar" src="<?=$perfil["avatar"]?>" alt="Avatar">
                 <div>
                     <h1 class="perfil-titulo">Mi perfil</h1>
                     <p class="perfil-correo"><?=$perfil["correu"]?></p>
@@ -74,7 +74,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
 
                 <div class="perfil-campo">
                     <label for="avatar">URL del avatar</label>
-                    <input type="text" id="avatar" name="avatar" value="<?=$perfil["avatar"]?>" placeholder="https://...">
+                    <input type="text" id="avatar" name="avatar" value="<?=$perfil["avatar"]?>">
                 </div>
 
                 <div class="perfil-campo">
